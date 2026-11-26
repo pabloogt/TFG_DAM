@@ -1,0 +1,51 @@
+# PLANTILLA DE EJEMPLO - NO CONTIENE VALORES REALES
+# Los valores sensibles se leen de variables de entorno:
+#   DB_URL (opcional), DB_USERNAME, DB_PASSWORD, GOOGLE_MAPS_API_KEY
+# Alternativa: copia las lineas que necesites a application-local.properties
+# (ignorado por git) y arranca con --spring.profiles.active=local
+
+# CONFIGURACION DEL EMBEDDED SERVER
+#server.servlet.session.tracking-modes=cookie
+#server.port=8999
+# Podemos personalizar el ContextPath de la aplicacion
+#server.servlet.context-path=/myEmpleosApp
+
+# CONFIGURACION MYSQL DATASOURCE (MySQL 8.0)
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/tfg_bd?useSSL=false&serverTimezone=America/Mexico_City&allowPublicKeyRetrieval=true}
+spring.datasource.username=${DB_USERNAME:}
+spring.datasource.password=${DB_PASSWORD:}
+
+# CONFIGURACION DE SPRING DATA JPA
+spring.jpa.generate-ddl=false
+spring.jpa.properties.hibernate.dialect = org.hibernate.dialect.MySQLDialect
+spring.jpa.show-sql=true
+# Spring Data JPA buscara los nombres de las tablas respetando Mayusculas/Minusculas
+spring.jpa.hibernate.naming.physical-strategy=org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+
+# CONFIGURACION MULTIPART (SUBIDA DE ARCHIVOS)
+# ¿Habilitamos subida de archivos?
+spring.servlet.multipart.enabled=true 
+# Directorio temporal para subir archivos (Windows) 
+spring.servlet.multipart.location=c:/tmp
+# Directorio intermedio para subir archivos (Linux/MAC) 
+#spring.servlet.multipart.location=/tmp
+# Maximo tamaño de archivos que se pueden subir
+spring.servlet.multipart.max-file-size=2MB
+
+# CONFIGURACION DE LA PAGINACION
+spring.data.web.pageable.default-page-size=5
+
+# PROPIEDADES DE EMPLEOS APP
+empleosapp.ruta.imagenes=c:/empleos/img-vacantes/
+empleosapp.ruta.cv=c:/empleos/files-cv/
+
+#spring.security.user.name=itinajero
+#spring.security.user.password=${APP_USER_PASSWORD:}
+
+# CONFIGURACION DEL CHARSET PARA HTTP
+spring.http.encoding.enabled=true
+spring.http.encoding.charset=UTF-8
+
+# CLAVE DE GOOGLE MAPS (Maps JavaScript API), leida de variable de entorno
+google.maps.api-key=${GOOGLE_MAPS_API_KEY:}

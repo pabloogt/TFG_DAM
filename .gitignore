@@ -1,0 +1,11 @@
+# Compilacion de Maven
+target/
+*.class
+
+# Metadatos de Eclipse / STS
+.metadata/
+.settings/
+
+# Configuracion local y secretos (nunca se suben)
+.env
+application-local.properties

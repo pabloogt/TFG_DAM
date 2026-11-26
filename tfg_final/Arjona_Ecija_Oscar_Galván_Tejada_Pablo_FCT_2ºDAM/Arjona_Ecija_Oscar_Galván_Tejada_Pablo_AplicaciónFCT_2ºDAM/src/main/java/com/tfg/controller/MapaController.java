@@ -1,6 +1,7 @@
 package com.tfg.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,11 +26,16 @@ public class MapaController {
 	@Autowired
     //@Qualifier("pedidosServiceJpa")
     private IPedidosService servicePedidos;
+
+	// Clave de Google Maps leida de la propiedad google.maps.api-key (variable de entorno GOOGLE_MAPS_API_KEY)
+	@Value("${google.maps.api-key:}")
+	private String mapsApiKey;
 	
     @GetMapping("/repartidor")
     public String getMap(Model model) {
 		List<Ubicacion> lista = serviceUbicacion.buscarTodas();
     	model.addAttribute("ubicaciones", lista);
+    	model.addAttribute("mapsApiKey", mapsApiKey);
         return "repartidores/repartidor";
     }
     @RequestMapping(value="repartidor/index", method=RequestMethod.GET)
